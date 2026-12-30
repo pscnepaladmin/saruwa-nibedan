@@ -987,7 +987,7 @@
                 });
 
                 fileStatus.style.color = '#065f46';
-                fileStatus.textContent = `तपाईंको निवेदन र फाइल पठाइएको छ। कृपया आफ्नो इमेल (${payload.appEmail}) मा दर्ता नं. सहितको सूचना जाँच गर्नुहोस्।`;
+                fileStatus.textContent = `तपाईंको निवेदन दर्ता भएको छ। कृपया आफ्नो इमेल (${payload.appEmail}) मा दर्ता विवरण हेर्नुहोस्।`;
             } catch (err) {
                 fileStatus.style.color = '#dc2626';
                 fileStatus.textContent = 'त्रुटि: ' + err.message + ' (इन्टरनेट वा Apps Script URL जाँच गर्नुहोस्)';
