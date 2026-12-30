@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सरुवा निवेदन फाराम - लोक सेवा आयोग</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ========== डेस्कटप स्क्रिनमा भर्दा देखिने डिजाइन ========== */
+        body {
+            background-color: #e2e8f0;
+            color: #0f172a;
+            font-size: 14px;
+            line-height: 1.5;
+            padding: 24px 12px;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-top: 6px solid #1e3a8a;
+            border-radius: 10px;
+            padding: 32px 36px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+        }
+
+        .req {
+            color: #dc2626;
+            font-weight: 700;
+            margin-left: 2px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 18px;
+            gap: 12px;
+        }
+
+        .office-info {
+            font-size: 14.5px;
+            line-height: 1.5;
+        }
+
+        .office-info strong {
+            font-size: 17px;
+            color: #1e3a8a;
+        }
+
+        .date-box {
+            font-weight: 700;
+            font-size: 14px;
+            color: #1e3a8a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #eff6ff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid #bfdbfe;
+            white-space: nowrap;
+        }
+
+        .date-box input {
+            border: none;
+            border-bottom: 2px solid #1e3a8a;
+            width: 115px;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            background: transparent;
+            color: #0f172a;
+            outline: none;
+        }
+
+        .subject-line {
+            text-align: center;
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 18px 0 12px 0;
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+
+        .salutation {
+            font-size: 14.5px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .intro-desc {
+            text-indent: 36px;
+            margin-bottom: 16px;
+            text-align: justify;
+            color: #334155;
+        }
+
+        .sec-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #1e3a8a;
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 6px 12px;
+            margin: 16px 0 8px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        table.form-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        table.form-table th,
+        table.form-table td {
+            border: 1px solid #94a3b8;
+            padding: 7px 9px;
+            font-size: 13.5px;
+            vertical-align: middle;
+        }
+
+        table.form-table th {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        table.form-table td.bg-label {
+            background-color: #f1f5f9;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        table.form-table input[type="text"],
+        table.form-table input[type="email"],
+        table.form-table input[type="tel"],
+        textarea.reason-box {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            background: #f8fafc;
+            font-size: 13.5px;
+            padding: 6px 8px;
+            outline: none;
+            color: #0f172a;
+            transition: all 0.15s;
+        }
+
+        table.form-table input:focus,
+        textarea.reason-box:focus {
+            border-color: #2563eb;
+            background: #ffffff;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+
+        .addr-table td.addr-lbl {
+            background-color: #f1f5f9;
+            font-weight: 700;
+            color: #1e293b;
+            white-space: nowrap;
+            width: 1%;
+            padding: 7px 6px;
+        }
+
+        textarea.reason-box {
+            height: 68px;
+            resize: vertical;
+        }
+
+        .declaration {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #991b1b;
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            padding: 10px 14px;
+            border-radius: 5px;
+            margin: 14px 0;
+        }
+
+        .declaration input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            min-width: 18px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: #1e3a8a;
+        }
+
+        .declaration label {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .applicant-outer {
+            border: 1px solid #1e3a8a;
+            background: #f8fafc;
+            border-radius: 6px;
+            padding: 14px 18px;
+        }
+
+        .applicant-title {
+            font-weight: 700;
+            font-size: 14.5px;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed #94a3b8;
+            padding-bottom: 4px;
+        }
+
+        .applicant-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 24px;
+        }
+
+        .app-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .app-row span {
+            font-weight: 700;
+            white-space: nowrap;
+            color: #1e293b;
+        }
+
+        .app-row input {
+            flex: 1;
+            min-width: 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            background: #ffffff;
+            font-size: 13.5px;
+            padding: 5px 8px;
+            outline: none;
+        }
+
+        .print-only-sign {
+            display: none;
+        }
+
+        .upload-section {
+            margin-top: 22px;
+            border: 2px dashed #2563eb;
+            background: #eff6ff;
+            border-radius: 8px;
+            padding: 18px 20px;
+        }
+
+        .upload-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 6px;
+        }
+
+        .upload-note {
+            font-size: 13.5px;
+            color: #334155;
+            margin-bottom: 12px;
+        }
+
+        .upload-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .upload-controls input[type="file"] {
+            flex: 1;
+            min-width: 220px;
+            max-width: 100%;
+            background: #ffffff;
+            border: 1px solid #94a3b8;
+            padding: 7px 10px;
+            border-radius: 5px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .file-status {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #065f46;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .action-bar {
+            margin-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 22px;
+            font-size: 14.5px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            border: none;
+            color: #fff;
+            background-color: #1e3a8a;
+            box-shadow: 0 3px 8px rgba(30, 58, 138, 0.25);
+        }
+
+        .btn:hover { background-color: #1d4ed8; }
+        .btn:disabled { background-color: #94a3b8; cursor: not-allowed; }
+        .btn-upload { background-color: #059669; }
+        .btn-upload:hover { background-color: #047857; }
+        .btn-reset { background-color: #64748b; }
+
+        .required-hint {
+            font-size: 12.5px;
+            color: #475569;
+            margin-bottom: 8px;
+            text-align: right;
+        }
+
+        /* ========== मोबाइल भ्यु (७६८px वा सोभन्दा सानो स्क्रिनमा मात्र लागू हुने) ========== */
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 10px 8px;
+                font-size: 14.5px;
+            }
+
+            .container {
+                padding: 16px 14px;
+                border-radius: 8px;
+                border-top-width: 5px;
+            }
+
+            .header-top {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                margin-bottom: 14px;
+            }
+
+            .office-info {
+                font-size: 14px;
+            }
+
+            .office-info strong {
+                font-size: 16px;
+            }
+
+            .date-box {
+                justify-content: space-between;
+                font-size: 14px;
+                padding: 8px 12px;
+            }
+
+            .date-box input {
+                width: 130px;
+                font-size: 14.5px;
+                text-align: right;
+            }
+
+            .subject-line {
+                font-size: 16px;
+                margin: 14px 0 10px 0;
+            }
+
+            .intro-desc {
+                text-indent: 0;
+                text-align: left;
+                font-size: 14px;
+            }
+
+            .required-hint {
+                text-align: left;
+                font-size: 13px;
+            }
+
+            .sec-title {
+                font-size: 14.5px;
+                margin: 16px 0 8px 0;
+            }
+
+            /* सामान्य फर्म टेबलहरूलाई मोबाइलमा एक-एक लाइन/ब्लक बनाउने */
+            table.form-table,
+            table.form-table tbody,
+            table.form-table tr,
+            table.form-table td {
+                display: block;
+                width: 100% !important;
+            }
+
+            table.form-table tr {
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                margin-bottom: 10px;
+                overflow: hidden;
+                background: #ffffff;
+            }
+
+            table.form-table td {
+                border: none;
+                border-bottom: 1px solid #e2e8f0;
+                padding: 8px 10px;
+                font-size: 14px;
+            }
+
+            table.form-table td:last-child {
+                border-bottom: none;
+            }
+
+            table.form-table td.bg-label,
+            .addr-table td.addr-lbl {
+                width: 100% !important;
+                white-space: normal;
+                padding: 5px 10px;
+                font-size: 13.5px;
+                background-color: #f1f5f9;
+            }
+
+            table.form-table input[type="text"],
+            table.form-table input[type="email"],
+            table.form-table input[type="tel"],
+            textarea.reason-box {
+                font-size: 14.5px;
+                padding: 8px 10px;
+                text-align: left !important;
+            }
+
+            /* खण्ड २ (सेवा विवरण) र खण्ड ३ (प्राथमिकता क्रम) को हेडिङ मोबाइलमा लुकाएर कार्ड बनाउने */
+            table.form-table thead {
+                display: none;
+            }
+
+            #serviceTable td:first-child,
+            #priorityTable td:first-child {
+                background-color: #1e3a8a;
+                color: #ffffff;
+                text-align: left !important;
+                padding: 5px 10px;
+                font-size: 13.5px;
+            }
+
+            #serviceTable td:first-child::before {
+                content: "सेवा विवरण क्रम नं.: ";
+                font-weight: 600;
+            }
+
+            #priorityTable td:first-child::before {
+                content: "प्राथमिकता क्रम नं.: ";
+                font-weight: 600;
+            }
+
+            /* निवेदक खण्ड मोबाइलमा एक-एक गरेर तल-माथि राख्ने */
+            .applicant-outer {
+                padding: 12px;
+            }
+
+            .applicant-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .app-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+            }
+
+            .app-row span {
+                font-size: 13.5px;
+            }
+
+            .app-row input {
+                font-size: 14.5px;
+                padding: 8px 10px;
+            }
+
+            .upload-section {
+                padding: 14px 12px;
+            }
+
+            .upload-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .action-bar {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                font-size: 15px;
+                padding: 11px 16px;
+            }
+        }
+
+        /* ========== प्रिन्ट गर्दा: मसिनो बोर्डर, कम ग्याप, ठूलो र स्पष्ट फन्ट, १ पाना A4 ========== */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 28mm 10mm 10mm 10mm;
+            }
+            body {
+                background: #fff;
+                padding: 0;
+                font-size: 12.5px;
+                line-height: 1.28;
+                color: #000;
+            }
+            .container {
+                max-width: 100%;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+                padding: 0;
+            }
+            .req, .required-hint { display: none !important; }
+            .header-top {
+                margin-bottom: 8px;
+                border-bottom: none;
+            }
+            .office-info { font-size: 13px; line-height: 1.32; }
+            .office-info strong { font-size: 14.5px; color: #000; }
+            .date-box {
+                background: none;
+                border: none;
+                padding: 0;
+                color: #000;
+                font-size: 13px;
+            }
+            .date-box input {
+                font-size: 13px;
+                border: none;
+                width: 95px;
+                padding: 0;
+            }
+            .subject-line {
+                font-size: 15px;
+                margin: 10px 0 8px 0;
+                color: #000;
+            }
+            .salutation { font-size: 13px; margin-bottom: 4px; }
+            .intro-desc { font-size: 12.5px; margin-bottom: 10px; color: #000; line-height: 1.3; }
+            .sec-title {
+                background: none;
+                border: none;
+                padding: 0;
+                color: #000;
+                font-size: 13px;
+                margin: 13px 0 5px 0;
+            }
+            table.form-table { margin-bottom: 8px; }
+            table.form-table th,
+            table.form-table td {
+                border: 0.5pt solid #888;
+                padding: 4px 6px;
+                font-size: 12px;
+                line-height: 1.25;
+                color: #000;
+            }
+            table.form-table th {
+                background: #f3f4f6 !important;
+                color: #000;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            table.form-table td.bg-label,
+            .addr-table td.addr-lbl {
+                background: #f9fafb !important;
+                color: #000;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            table.form-table input[type="text"],
+            table.form-table input[type="email"],
+            table.form-table input[type="tel"],
+            textarea.reason-box {
+                border: none;
+                background: transparent;
+                padding: 1px 2px;
+                font-size: 12px;
+                line-height: 1.25;
+                color: #000;
+            }
+            textarea.reason-box {
+                height: auto;
+                min-height: 32px;
+                resize: none;
+                overflow: hidden;
+            }
+            input::placeholder, textarea::placeholder { color: transparent !important; }
+            .declaration {
+                background: none;
+                border: none;
+                color: #000;
+                padding: 0;
+                margin: 14px 0 11px 0;
+                font-size: 12.5px;
+            }
+            .declaration input[type="checkbox"] { display: none; }
+            .applicant-outer {
+                border: 0.5pt solid #888;
+                background: none;
+                border-radius: 0;
+                padding: 7px 11px;
+            }
+            .applicant-title {
+                font-size: 13px;
+                color: #000;
+                margin-bottom: 5px;
+                border-bottom: 0.5pt solid #aaa;
+                padding-bottom: 2px;
+            }
+            .applicant-grid { gap: 5px 20px; }
+            .app-row span { font-size: 12.5px; }
+            .app-row input {
+                border: none !important;
+                background: transparent;
+                padding: 0;
+                font-size: 12.5px;
+                color: #000;
+            }
+            .print-only-sign {
+                display: flex !important;
+                align-items: flex-start;
+                gap: 6px;
+                min-height: 28px;
+            }
+            .upload-section, .action-bar { display: none !important; }
+            .print-hide { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <form id="transferForm">
+
+        <!-- Header -->
+        <div class="header-top">
+            <div class="office-info">
+                श्रीमान् सचिवज्यू,<br>
+                <strong>लोक सेवा आयोग, केन्द्रीय कार्यालय,</strong><br>
+                कमलपोखरी, काठमाडौँ ।
+            </div>
+            <div class="date-box">
+                मिति: <input type="text" id="nepaliDate" name="date" placeholder="२०८.../../.." required>
+            </div>
+        </div>
+
+        <div class="subject-line">विषय : सरुवा हुन पाउँ ।</div>
+
+        <div class="salutation">महोदय,</div>
+        <div class="intro-desc">
+            देहायको कार्यालयमा सरुवा भई कामकाज गर्न इच्छा भएकोले सो अवसर पाउन मेरो देहाय बमोजिमको विवरणहरू सहित यो सरुवा निवेदन पेश गरेको छु ।
+        </div>
+
+        <div class="required-hint">(<span class="req">*</span> चिन्ह भएका विवरणहरू अनिवार्य रूपमा भर्नुहोला)</div>
+
+        <!-- १. व्यक्तिगत विवरण -->
+        <div class="sec-title">१. कर्मचारीको व्यक्तिगत विवरण</div>
+        <table class="form-table">
+            <tr>
+                <td class="bg-label" style="width: 20%;">कर्मचारीको नाम, थर <span class="req">*</span></td>
+                <td style="width: 30%;"><input type="text" name="fullName" placeholder="पूरा नाम लेख्नुहोस्" required></td>
+                <td class="bg-label" style="width: 21%;">कर्मचारी संकेत नम्बर <span class="req">*</span></td>
+                <td style="width: 29%;"><input type="text" name="pisNo" placeholder="PIS No." required></td>
+            </tr>
+            <tr>
+                <td class="bg-label">पद <span class="req">*</span></td>
+                <td><input type="text" name="post" placeholder="हालको पद" required></td>
+                <td class="bg-label">श्रेणी (तह) <span class="req">*</span></td>
+                <td><input type="text" name="level" placeholder="श्रेणी / तह" required></td>
+            </tr>
+            <tr>
+                <td class="bg-label">सेवा <span class="req">*</span></td>
+                <td><input type="text" name="service" placeholder="सेवा" required></td>
+                <td class="bg-label">समूह / उपसमूह</td>
+                <td><input type="text" name="group" placeholder="समूह / उपसमूह"></td>
+            </tr>
+        </table>
+
+        <!-- नागरिकता विवरण -->
+        <table class="form-table">
+            <tr>
+                <td class="bg-label" style="width: 15%;">नागरिकता विवरण</td>
+                <td class="addr-lbl">ना.प्र.नं.<span class="req">*</span></td>
+                <td style="width: 22%;"><input type="text" name="citizenshipNo" placeholder="नम्बर" required></td>
+                <td class="addr-lbl">जारी मिति<span class="req">*</span></td>
+                <td style="width: 18%;"><input type="text" name="citizenshipDate" placeholder="वि.सं. मिति" required></td>
+                <td class="addr-lbl">जारी जिल्ला<span class="req">*</span></td>
+                <td style="width: 18%;"><input type="text" name="citizenshipDistrict" placeholder="जिल्ला" required></td>
+            </tr>
+        </table>
+
+        <!-- स्थायी ठेगाना -->
+        <table class="form-table addr-table">
+            <tr>
+                <td class="bg-label" style="width: 13%;">स्थायी ठेगाना</td>
+                <td class="addr-lbl">जिल्ला:<span class="req">*</span></td>
+                <td style="width: 17%;"><input type="text" name="permDistrict" placeholder="जिल्ला" required></td>
+                <td class="addr-lbl">पालिका:<span class="req">*</span></td>
+                <td style="width: 25%;"><input type="text" name="permPalika" placeholder="गा.पा./न.पा." required></td>
+                <td class="addr-lbl">वडा नं.:<span class="req">*</span></td>
+                <td style="width: 9%;"><input type="text" name="permWard" placeholder="वडा" style="text-align:center;" required></td>
+                <td class="addr-lbl">टोल:<span class="req">*</span></td>
+                <td style="width: 23%;"><input type="text" name="permTole" placeholder="गाउँ / टोल" required></td>
+            </tr>
+            <tr>
+                <td class="bg-label">हालको ठेगाना <span class="req">*</span></td>
+                <td colspan="8"><input type="text" name="currentAddress" placeholder="हाल बसोबास गरिरहेको पूरा ठेगाना" required></td>
+            </tr>
+        </table>
+
+        <!-- २. सेवा विवरण -->
+        <div class="sec-title">२. सेवा विवरण (पछिल्लो क्रमागत)</div>
+        <table class="form-table" id="serviceTable">
+            <thead>
+                <tr>
+                    <th style="width: 7%; text-align: center;">क्र.सं.</th>
+                    <th style="width: 48%;">कार्यरत कार्यालयको नाम</th>
+                    <th style="width: 23%;">पद</th>
+                    <th style="width: 22%;">सेवा अवधि (वर्ष-महिना)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">१</td>
+                    <td><input type="text" name="office1" placeholder="[हालको कार्यालय] *" required></td>
+                    <td><input type="text" name="post1" placeholder="पद *" required></td>
+                    <td><input type="text" name="duration1" placeholder="वर्ष-महिना *" required></td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">२</td>
+                    <td><input type="text" name="office2" placeholder="[अघिल्लो कार्यालय]"></td>
+                    <td><input type="text" name="post2" placeholder="पद"></td>
+                    <td><input type="text" name="duration2" placeholder="वर्ष-महिना"></td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">३</td>
+                    <td><input type="text" name="office3" placeholder="[माथिको भन्दा अघिल्लो कार्यालय]"></td>
+                    <td><input type="text" name="post3" placeholder="पद"></td>
+                    <td><input type="text" name="duration3" placeholder="वर्ष-महिना"></td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">४</td>
+                    <td><input type="text" name="office4" placeholder="[माथिको भन्दा अघिल्लो कार्यालय]"></td>
+                    <td><input type="text" name="post4" placeholder="पद"></td>
+                    <td><input type="text" name="duration4" placeholder="वर्ष-महिना"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="form-table">
+            <tr>
+                <td class="bg-label" style="width: 36%;">लोक सेवा आयोग अन्तर्गत प्रवेश भएको मिति: <span class="req">*</span></td>
+                <td style="width: 64%;"><input type="text" name="pscEntryDate" placeholder="मिति (वि.सं.)" required></td>
+            </tr>
+            <tr>
+                <td class="bg-label">हालको कार्यालयमा हाजिर भएको मिति: <span class="req">*</span></td>
+                <td><input type="text" name="currentJoinDate" placeholder="मिति (वि.सं.)" required></td>
+            </tr>
+        </table>
+
+        <!-- ३. सरुवा माग गरिएको कार्यालय -->
+        <div class="sec-title">३. सरुवा माग गरिएको कार्यालय (प्राथमिकता क्रम)</div>
+        <table class="form-table" id="priorityTable">
+            <thead>
+                <tr>
+                    <th style="width: 8%; text-align: center;">क्र.सं.</th>
+                    <th style="width: 92%;">सरुवा हुन चाहेको कार्यालयको नाम</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">१</td>
+                    <td><input type="text" name="priority1" placeholder="[पहिलो प्राथमिकताको कार्यालय] *" required></td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">२</td>
+                    <td><input type="text" name="priority2" placeholder="[दोस्रो प्राथमिकताको कार्यालय]"></td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">३</td>
+                    <td><input type="text" name="priority3" placeholder="[तेस्रो प्राथमिकताको कार्यालय]"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ४. कारण -->
+        <div id="reasonSection">
+            <div class="sec-title">४. सरुवा माग गर्नुको कारण <span class="req">*</span></div>
+            <table class="form-table">
+                <tr>
+                    <td>
+                        <textarea class="reason-box" id="reasonBox" name="reason" placeholder="सरुवा हुन चाहनुको कारण खुलाउनुहोस्..." required></textarea>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- स्वघोषणा (अनिवार्य चेकबक्स) -->
+        <div class="declaration">
+            <input type="checkbox" id="agreeCheck" required>
+            <label for="agreeCheck">यसमा लेखिएको व्यहोरा ठीक साँचो छ। झुठ्ठा ठहरे कानून बमोजिम सजाय भोग्न तयार छु। <span class="req">*</span></label>
+        </div>
+
+        <!-- निवेदक -->
+        <div class="applicant-outer">
+            <div class="applicant-title">निवेदक</div>
+            <div class="applicant-grid">
+                <div class="app-row"><span>नाम, थर:<span class="req">*</span></span><input type="text" name="appName" required></div>
+                <div class="app-row print-only-sign"><span>हस्ताक्षर:</span></div>
+                <div class="app-row"><span>पद:<span class="req">*</span></span><input type="text" name="appPost" required></div>
+                <div class="app-row"><span>हाल कार्यरत कार्यालय:<span class="req">*</span></span><input type="text" name="appOffice" required></div>
+                <div class="app-row"><span>सम्पर्क नं.:<span class="req">*</span></span><input type="tel" name="appPhone" required></div>
+                <div class="app-row"><span>इमेल ठेगाना:<span class="req">*</span></span><input type="email" name="appEmail" placeholder="example@gmail.com" required></div>
+            </div>
+        </div>
+
+        <!-- स्क्यान गरिएको डकुमेन्ट अपलोड गर्ने ठाउँ (प्रिन्ट गर्दा लुक्ने) -->
+        <div class="upload-section">
+            <div class="upload-title">स्क्यान गरिएको हस्ताक्षरित निवेदन अपलोड तथा दर्ता (Upload & Submit)</div>
+            <div class="upload-note">
+                माथिको फाराम भरेपछि तलको <strong>प्रिन्ट / PDF सेभ गर्नुहोस्</strong> बटनबाट प्रिन्ट गरी हस्ताक्षर गर्नुहोस्। त्यसपछि हस्ताक्षर सहित स्क्यान गरिएको डकुमेन्ट (PDF, JPG वा PNG) यहाँबाट अपलोड गर्नुहोला। सब्मिट भएपछि तपाईंको इमेलमा दर्ता विवरण सहितको सूचना जानेछ।
+            </div>
+            <div class="upload-controls">
+                <input type="file" id="scannedFile" accept=".pdf,.jpg,.jpeg,.png">
+                <button type="button" class="btn btn-upload" id="uploadBtn">फाइल अपलोड गरी निवेदन दर्ता गर्नुहोस्</button>
+            </div>
+            <div class="file-status" id="fileStatus"></div>
+        </div>
+
+        <!-- बटनहरू (प्रिन्ट गर्दा लुक्ने) -->
+        <div class="action-bar">
+            <button type="submit" class="btn">प्रिन्ट / PDF सेभ गर्नुहोस् (A4)</button>
+            <button type="reset" class="btn btn-reset">फाराम खाली गर्नुहोस्</button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwdTv7zTQs00FqCSwp8SHJ1BbSYVux-_cm3O2SLcLrgyntUJGM4D_E228X1DA2df6Zx/exec';
+
+    (function setTodayNepaliDate() {
+        const toNepaliNum = num => String(num).replace(/\d/g, d => '०१२३४५६७८९'[d]);
+        const bsMonthDays = {
+            2081: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
+            2082: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+            2083: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+            2084: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 30],
+            2085: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31]
+        };
+        const refAD = Date.UTC(2024, 3, 13);
+        const now = new Date();
+        const todayAD = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        let diffDays = Math.floor((todayAD - refAD) / 86400000);
+
+        let bsY = 2081, bsM = 1, bsD = 1;
+        while (diffDays > 0 && bsMonthDays[bsY]) {
+            const dim = bsMonthDays[bsY][bsM - 1];
+            if (diffDays >= dim) {
+                diffDays -= dim;
+                bsM++;
+                if (bsM > 12) { bsM = 1; bsY++; }
+            } else {
+                bsD += diffDays;
+                diffDays = 0;
+            }
+        }
+        const mm = String(bsM).padStart(2, '0');
+        const dd = String(bsD).padStart(2, '0');
+        document.getElementById('nepaliDate').value = `${toNepaliNum(bsY)}/${toNepaliNum(mm)}/${toNepaliNum(dd)}`;
+    })();
+
+    function prepareForPrint() {
+        ['serviceTable', 'priorityTable'].forEach(id => {
+            const rows = document.querySelectorAll(`#${id} tbody tr`);
+            rows.forEach(row => {
+                const inputs = Array.from(row.querySelectorAll('input'));
+                const hasValue = inputs.some(inp => inp.value.trim() !== '');
+                if (!hasValue) {
+                    row.classList.add('print-hide');
+                } else {
+                    row.classList.remove('print-hide');
+                }
+            });
+        });
+
+        const reasonSection = document.getElementById('reasonSection');
+        const reasonBox = document.getElementById('reasonBox');
+        if (reasonBox.value.trim() === '') {
+            reasonSection.classList.add('print-hide');
+        } else {
+            reasonSection.classList.remove('print-hide');
+        }
+    }
+
+    function restoreAfterPrint() {
+        document.querySelectorAll('.print-hide').forEach(el => el.classList.remove('print-hide'));
+    }
+
+    window.addEventListener('beforeprint', prepareForPrint);
+    window.addEventListener('afterprint', restoreAfterPrint);
+
+    document.getElementById('transferForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!this.checkValidity()) {
+            this.reportValidity();
+            return;
+        }
+        prepareForPrint();
+        window.print();
+    });
+
+    const scannedFile = document.getElementById('scannedFile');
+    const fileStatus = document.getElementById('fileStatus');
+    const uploadBtn = document.getElementById('uploadBtn');
+
+    scannedFile.addEventListener('change', function() {
+        if (this.files.length > 0) {
+            const file = this.files[0];
+            fileStatus.style.color = '#065f46';
+            fileStatus.textContent = `छानिएको फाइल: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+        } else {
+            fileStatus.textContent = '';
+        }
+    });
+
+    uploadBtn.addEventListener('click', function() {
+        const form = document.getElementById('transferForm');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+        if (scannedFile.files.length === 0) {
+            fileStatus.style.color = '#dc2626';
+            fileStatus.textContent = 'कृपया पहिले हस्ताक्षर सहित स्क्यान गरिएको फाइल छान्नुहोस्।';
+            scannedFile.focus();
+            return;
+        }
+
+        const file = scannedFile.files[0];
+        const reader = new FileReader();
+        uploadBtn.disabled = true;
+        fileStatus.style.color = '#1e3a8a';
+        fileStatus.textContent = 'कृपया प्रतीक्षा गर्नुहोस्... निवेदन दर्ता तथा फाइल अपलोड हुँदैछ।';
+
+        reader.onload = async function() {
+            const formData = new FormData(form);
+            const payload = {
+                fileName: file.name,
+                mimeType: file.type,
+                fileData: reader.result.split(',')[1]
+            };
+            formData.forEach((value, key) => {
+                payload[key] = value;
+            });
+
+            try {
+                await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                fileStatus.style.color = '#065f46';
+                fileStatus.textContent = `तपाईंको निवेदन र फाइल पठाइएको छ। कृपया आफ्नो इमेल (${payload.appEmail}) मा दर्ता नं. सहितको सूचना जाँच गर्नुहोस्।`;
+            } catch (err) {
+                fileStatus.style.color = '#dc2626';
+                fileStatus.textContent = 'त्रुटि: ' + err.message + ' (इन्टरनेट वा Apps Script URL जाँच गर्नुहोस्)';
+            } finally {
+                uploadBtn.disabled = false;
+            }
+        };
+        reader.readAsDataURL(file);
+    });
+</script>
+
+</body>
+</html>
